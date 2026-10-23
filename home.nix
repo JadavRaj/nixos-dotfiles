@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{config, pkgs, ... }:
 
 let
   tex = (pkgs.texliveBasic.withPackages (
@@ -52,7 +52,7 @@ in
     
       # 1. Custom Plugins
       package = pkgs.zathura.override {
-        plugins = [ pkgs.zathura_mupdf ];
+        plugins = [ pkgs.zathuraPkgs.zathura_pdf_mupdf ];
       };
 
       # 2. Behavior Options
@@ -96,11 +96,22 @@ in
     pciutils # lspci
     usbutils # lsusb
     tex
+    kdePackages.okular
+    libreoffice-qt6-fresh
   ];
 
   imports = [
-    ./config/emacs/emacs.nix
+    ./config/emacs.nix
   ];
+
+  # basic configuration of git, please change to your own
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "raj";
+      email = "rbjadav@gmail.com";
+    };
+  };
   
   # starship - an customizable prompt for any shell
   programs.starship = {
@@ -145,6 +156,8 @@ in
     shellAliases = {
       poff = "sudo shutdown -h now";
       msg = "echo I am using Nixos!!!";
+      oned = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/";
+      cp = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/AU_FEST/odd_2026/semester_1/computer_programming/";
     };
   };
 
