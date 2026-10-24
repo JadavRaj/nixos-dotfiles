@@ -129,7 +129,7 @@
   
    environment.systemPackages = with pkgs; [
      git
-     vim   # The Nano editor is also installed by default.
+     neovim   # The Nano editor is also installed by default.
      wget
     # emacs
      alacritty
