@@ -144,7 +144,7 @@
      #noctalia-shell
      xwayland-satellite
      swaybg     
-    
+     rclone
     # inputs.helix.packages."${pkgs.stdenv.hostPlatform.system}".helix
    ];  
 
