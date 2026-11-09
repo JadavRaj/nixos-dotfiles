@@ -31,14 +31,14 @@
         enable = true;
         timeouts = [
           {
-            timeout = 180;
+            timeout = 300;
             command = display "off";
             resumeCommand = display "on";
           }
-          {
-            timeout = 600; # in seconds
-            command = "${pkgs.libnotify}/bin/notify-send 'Locking in 5 seconds' -t 5000";
-          }
+         # {
+         #   timeout = 600; # in seconds
+         #   command = "${pkgs.libnotify}/bin/notify-send 'Locking in 5 seconds' -t 5000";
+         # }
           {
             timeout = 620;
             command = lock;

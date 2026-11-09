@@ -27,6 +27,27 @@
 	 }
   '';
 
+  services.displayManager.gdm = {
+    enable = true;
+  };
+  
+  # Enable autologin
+  #services.displayManager.autoLogin = {
+  #  enable = true;
+  #  user = "username";
+  #};
+  
+  # Graphical session to pre-select 
+  services.displayManager.defaultSession = "niri";
+  
+
+  #services.displayManager.sddm = {
+  #  enable = true;
+    
+    # Enables experimental Wayland support
+  #  wayland.enable = true;
+  #};
+
   fileSystems."/home/raj/gentoo" = {
     device = "/dev/disk/by-uuid/e68b7dac-4187-495f-80ec-116038080a64";
     fsType = "xfs";
@@ -62,6 +83,11 @@
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
 
+  # Install the driver for fingerprint reader
+  services.fprintd.enable = true;
+  security.pam.services.sudo.fprintAuth = true;
+  security.pam.services.login.fprintAuth = false; #disabling for login
+
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
   services.xserver = {
@@ -91,6 +117,7 @@
    security.polkit.enable = true; # polkit
    services.gnome.gnome-keyring.enable = true; # secret service
    security.pam.services.swaylock = {};
+   security.pam.services.swaylock.fprintAuth = true;
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
@@ -145,6 +172,7 @@
      xwayland-satellite
      swaybg     
      rclone
+     wl-mirror
     # inputs.helix.packages."${pkgs.stdenv.hostPlatform.system}".helix
    ];  
 

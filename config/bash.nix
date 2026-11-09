@@ -14,7 +14,9 @@
       poff = "sudo shutdown -h now";
       msg = "echo I am using Nixos!!!";
       oned = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/";
-      cp = "cd ~/gentoo/home/raj/Documents/onedrive/AIIE/AU_FEST/odd_2026/semester_1/computer_programming/";           eesps = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/AU_FEST/odd_2026/semester_3/eesps/";
+      tt = "cd ~/gentoo/home/raj/Documents/onedrive/AIIE/AU_FEST/odd_2026/timetable/";
+      eesps = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/AU_FEST/odd_2026/semester_3/eesps/";
+      cp = "cd ~/gentoo/home/raj/Documents/onedrive/AIIE/AU_FEST/odd_2026/semester_1/computer_programming/";  
       pms = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/General/HR/PMS_2027/";
       paper = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/paper/economic_load_dispatch/";
       erp = "cd /home/raj/gentoo/home/raj/Documents/onedrive/AIIE/General/ERP/";

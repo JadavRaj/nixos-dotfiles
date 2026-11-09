@@ -5,6 +5,10 @@ let
     ps: with ps; [
       dvisvgm dvipng # for preview and export as html
       wrapfig amsmath ulem hyperref capt-of
+      pgf beamer hyphenat textpos
+      xfrac xcolor caption multirow
+      circuitikz fpl mathpazo psnfss
+      booktabs
       #(setq org-latex-compiler "lualatex")
       #(setq org-preview-latex-default-process 'dvisvgm)
    ]));
@@ -42,6 +46,7 @@ in
     
   # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
+    fastfetch
     unzip
     eza # A modern replacement for ‘ls’   
     file
@@ -57,6 +62,8 @@ in
     tex
     kdePackages.okular
     libreoffice-qt6-fresh
+    feh
+    guile
   ];
 
   imports = [

@@ -35,7 +35,11 @@
     };
   };
 
-  outputs = inputs@{ nixpkgs, home-manager, ... }: {
+  outputs = inputs@{ nixpkgs, home-manager, ... }: 
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs { inherit system; };
+    in {
     nixosConfigurations = {   
       aum = nixpkgs.lib.nixosSystem {
         specialArgs = { inherit inputs; };
@@ -45,7 +49,7 @@
 	        ./noctalia.nix
 
           # make home-manager as a module of nixos
-          # so that home-manager configuration will be deployed automatically when executing `nixos-rebuild switch`
+          # so that home-manager configuration will be deployed auto.. when executing `nixos-rebuild switch`
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -60,5 +64,30 @@
         ];
       };
     };
+
+    # C/C++ development environment
+      devShells.${system}.default = pkgs.mkShell {
+        packages = with pkgs; [
+          gcc
+          clang
+          gdb
+          cmake
+          ninja
+          gnumake
+          pkg-config
+          clang-tools
+        ];
+
+        # Libraries that your project links against
+          buildInputs = with pkgs; [
+            boost
+            openssl
+          ];
+
+          shellHook = ''
+            echo "C/C++ development environment loaded!"
+            echo "Compiler: $(cc --version | head -n 1)"
+          '';
+      };
   };
 }
